@@ -24,7 +24,7 @@ export const LoginPage = () => {
     const { login } = useAuth();
     const navigate = useNavigate();
     const [isLoading, setIsLoading] = useState(false);
-    const [error, setError] = useState<string | null>(null)
+    const [error, setError] = useState<string | null>(null);
 
     const {
         register,
@@ -40,7 +40,7 @@ export const LoginPage = () => {
 
         try {
             await login(data.email, data.password);
-            navigate('/dashboaard');
+            navigate('/dashboard')
         } catch (error) {
             setError('Invalid email or password');
         } finally {

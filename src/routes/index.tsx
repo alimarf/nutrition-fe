@@ -4,6 +4,8 @@ import { LandingPage } from '@/pages/LandingPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { SignupPage } from '@/pages/SignupPage';
 import { DashboardPage } from '@/pages/DashboardPage';
+import { OnboardingPage } from '@/pages/OnboardingPage'
+import { CaloriesPage } from '@/pages/CaloriesPage';
 
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
@@ -22,10 +24,26 @@ export const AppRoutes = () => {
             <Route path='/' element={<LandingPage />} />
             <Route path='/login' element={<LoginPage />} />
             <Route path='/signup' element={<SignupPage />} />
-            <Route path='dashboard'
+            <Route
+                path="/onboarding"
+                element={
+                    <ProtectedRoute>
+                        <OnboardingPage />
+                    </ProtectedRoute>
+                }
+            />
+            <Route path='/dashboard'
                 element={
                     <ProtectedRoute>
                         <DashboardPage />
+                    </ProtectedRoute>
+                }
+            />
+            <Route
+                path="/calories"
+                element={
+                    <ProtectedRoute>
+                        <CaloriesPage />
                     </ProtectedRoute>
                 }
             />
